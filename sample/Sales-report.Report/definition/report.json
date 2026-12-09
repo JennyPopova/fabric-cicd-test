@@ -1,21 +1,21 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
   "themeCollection": {
     "baseTheme": {
       "name": "Fluent2-CY26SU11",
       "reportVersionAtImport": {
-        "visual": "2.13.0",
-        "report": "3.3.0",
-        "page": "2.3.1"
+        "visual": "2.16.0",
+        "report": "3.5.0",
+        "page": "2.4.0"
       },
       "type": "SharedResources"
     },
     "customTheme": {
       "name": "Copilot_Theme13040808267943882.json",
       "reportVersionAtImport": {
-        "visual": "2.13.0",
-        "report": "3.3.0",
-        "page": "2.3.1"
+        "visual": "2.16.0",
+        "report": "3.5.0",
+        "page": "2.4.0"
       },
       "type": "RegisteredResources"
     }
