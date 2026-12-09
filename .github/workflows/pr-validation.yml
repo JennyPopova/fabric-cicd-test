@@ -1,0 +1,50 @@
+name: PR validation
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Power BI project
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check repository hygiene
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --check "${{ github.event.pull_request.base.sha }}...${{ github.event.pull_request.head.sha }}"
+          if git ls-files | grep -E '(^|/)(\.pbi/|localSettings\.json$|__pycache__/|\.venv/)|\.py[co]$'; then
+            echo "Generated Power BI or Python files must not be committed."
+            exit 1
+          fi
+
+      - name: Install validation and test dependencies
+        run: python -m pip install -r scripts/requirements-validation.txt -r scripts/requirements-deployment.txt
+
+      - name: Validate model and report structure
+        run: |
+          python scripts/validate_powerbi.py
+          python scripts/deploy_powerbi.py semantic-model --validate-only
+          python scripts/deploy_powerbi.py sales-report --validate-only
+
+      - name: Validate Microsoft JSON schemas
+        run: python scripts/validate_powerbi.py --schemas
+
+      - name: Run model, report, and parameter tests
+        run: python -m unittest discover -s scripts -p 'test_*.py' -v
